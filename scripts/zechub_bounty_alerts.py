@@ -65,12 +65,20 @@ def already_alerted():
 
 
 def issue_for(b):
+    # Safely extract fields, providing sensible defaults when data is missing.
     team = (b.get("team") or {}).get("name") if isinstance(b.get("team"), dict) else None
     desc = " ".join((b.get("description") or "").split())
     if len(desc) > 1200:
         desc = desc[:1200] + "…"
-    matched = bool(MATCH_WORDS.search(f"{b.get('title', '')} {desc}"))
-    title = f"ZecHub bounty: {b['title'].strip()[:90]} ({b.get('bountyAmount')} ZEC)"
+    # Include title in the match search, using a fallback if title is missing.
+    title_raw = b.get("title", "")
+    # Only consider the title for matching to avoid false positives from generic descriptions.
+    matched = bool(MATCH_WORDS.search(title_raw or ""))
+    # Build a clean title, handling missing or empty titles gracefully.
+    safe_title = title_raw.strip() if isinstance(title_raw, str) else ""
+    bounty_amount = b.get("bountyAmount")
+    bounty_amount_str = f"{bounty_amount}" if bounty_amount is not None else "N/A"
+    title = f"ZecHub bounty: {safe_title[:90]} ({bounty_amount_str} ZEC)"
     body = "\n".join([
         f"**[Open the bounty and apply]({BOUNTY_URL.format(id=b['id'])})**",
         "",
