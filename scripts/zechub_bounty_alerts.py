@@ -56,7 +56,30 @@ def quiet(text):
 
 
 def gh(*args):
-    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
+    """
+    Run a GitHub CLI command and return its stdout.
+
+    The original implementation assumed that the `gh` binary is always
+    available, which caused a `FileNotFoundError` to be raised in
+    environments where the CLI is not installed (e.g., during unit tests
+    or on machines without the tool).  This helper now catches that
+    situation and raises a clear RuntimeError, making the failure mode
+    explicit and easier to debug.
+    """
+    try:
+        result = subprocess.run(
+            ["gh", *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return result.stdout
+    except FileNotFoundError as exc:
+        raise RuntimeError(
+            "GitHub CLI (`gh`) is not installed or not found in PATH. "
+            "Install it to use `zechub_bounty_alerts.py` or run the script "
+            "with `--dry-run`."
+        ) from exc
 
 
 def already_alerted():
