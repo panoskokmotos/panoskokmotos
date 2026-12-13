@@ -10,7 +10,7 @@
 
 ## 🔨 Now
 
-Working on Givelink full-time: making it faster for nonprofits to set up a wishlist and get their first donation, and making delivery to the charity reliable.
+Working on Givelink full-time: making it faster for nonprofits to set up a wishlist and get their first donation, and making delivery to the charity reliable. I run most of the company's day-to-day operations with a team of Claude agents (outreach, supplier orders, delivery follow-ups, reporting) and build the small tools that keep that setup fast.
 
 ---
 
@@ -51,7 +51,7 @@ I build **donation infrastructure** that scales nonprofit operations. My focus:
 **Why it matters**: Nonprofits need goods as much as cash. On Givelink, donors buy real items from a charity's wishlist, and we deliver them to the charity.
 - **Live**: https://givelink.app, with nonprofits in Greece and the US
 - Charity onboarding, wishlists, donor checkout, and fulfillment through supplier partners
-- 67 pull requests merged into Givelink's production codebase since June 2026 (TypeScript, Next.js, React)
+- 103 pull requests merged into Givelink's codebase since June 2026 (TypeScript, Next.js, React)
 
 **What I've shipped**
 
@@ -60,21 +60,35 @@ I build **donation infrastructure** that scales nonprofit operations. My focus:
 - Donor details export to CSV, including which wishlist each gift came from
 - Download and share delivery photos from the dashboard
 - A smoother onboarding: redesigned login, fixed address autofill, clear messages naming every missing field, and onboarding emails
+- A delivery time window so nonprofits choose when goods arrive, and a warning on PO Box addresses that carriers can't deliver to
+- Clothing sizes and exact Amazon product matches in product search, so the right item lands on the wishlist
+- A Resource Hub with partner posts and sharing, and team members can edit their own profile
+- Phone videos auto-rotate on upload
 
 *For donors*
 - Share the delivery photo straight from a completed donation, and zoom into delivery photos
 - Charity logo on in-kind donation receipts, and share cards designed for each charity instead of one static image
-- Greek donor names transliterated for readers in other languages
+- Greek donor names transliterated for readers in other languages, and Greek text fixed in share images
 
 *Growth and discoverability*
 - Made 200+ nonprofit pages and the blog readable by Google and AI assistants: structured data, FAQ markup, sitemap, `llms.txt`
 - New SEO landing pages, a filterable blog index, press and podcast mentions on the US homepage, and an easier path to self-sign-up
+- An emergency relief page for nonprofits, English pages listed in `llms.txt`, and terms that let public agencies join
 
 *Data and operations*
 - PostHog tracking across the donor site, the nonprofit dashboard and the backend, plus an analysis API for charity data
 - Admin tooling: charity table sorting, filters and status counts, purchase-order sheets in the delivery export, Slack alerts
+- Add Amazon products by hand in admin, flag self sign-ups that look like duplicates, and check the EIN in the review alert
+- Sign-up attribution from landing-page UTMs, consent-aware PostHog tracking, and live US nonprofits synced to MailerLite
 
 *Internal tool (public repo)*: [Admin Products Page](https://github.com/panoskokmotos/admin-products-page), the catalog table the ops team uses for pricing, markup and stock limits
+
+---
+
+## 🤖 Tools for working with AI agents
+
+- **Tab Tidy**: a Chrome extension for people whose AI agents open tabs for them. It groups tabs by project as pages load, names each agent's tab group by the site it's working on, closes finished agent groups, idle tabs and duplicates, and lets you reopen anything it closed.
+- **Account switchboard**: a macOS menu bar meter showing usage across several Claude and ChatGPT accounts, with a launcher that starts work on whichever account has the most room left.
 
 ---
 
